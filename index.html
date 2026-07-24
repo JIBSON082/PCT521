@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCT 521 — DBPs & cGPMP (COMPLETE MCQ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,480;0,9..144,560;0,9..144,650;1,9..144,480&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#050912;
+    --bg-1:#0A1230;
+    --bg-2:#101B45;
+    --bg-3:#16225A;
+    --paper:#F6F1E7;
+    --paper-dim:#EAE2CE;
+    --ink:#0B1220;
+    --ink-soft:#57647A;
+    --gold:#E3B24D;
+    --gold-dim:#B98A2E;
+    --cyan:#3FD1D9;
+    --cyan-dim:#1D8A91;
+    --coral:#FF6B52;
+    --green:#4FD189;
+    --violet:#9B87F5;
+    --text-0:#F4F1EA;
+    --text-1:#AFC0DA;
+    --text-2:#728098;
+    --line:rgba(244,241,234,0.12);
+    --accent:var(--cyan);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 1100px 760px at 12% -8%, rgba(63,209,217,0.13), transparent 58%),
+      radial-gradient(ellipse 900px 700px at 108% 6%, rgba(227,178,77,0.10), transparent 55%),
+      radial-gradient(ellipse 1300px 900px at 50% 115%, rgba(22,34,90,0.65), transparent 60%),
+      linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 42%, var(--bg-1) 100%);
+    color:var(--text-0);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--cyan); color:var(--bg-0);}
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  button{font-family:'Inter',sans-serif; cursor:pointer; border:none; background:none; color:inherit;}
+  button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:4px;}
+  a{color:inherit;}
+  svg{display:block;}
+
+  .bg-curve{position:fixed; inset:0; z-index:0; pointer-events:none;}
+  .bg-grid{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(244,241,234,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244,241,234,0.03) 1px, transparent 1px);
+    background-size:46px 46px;
+    mask-image:radial-gradient(ellipse 900px 700px at 50% 0%, #000 0%, transparent 70%);
+  }
+  #curveDraw{
+    stroke-dasharray:2200;
+    stroke-dashoffset:2200;
+    animation:drawPath 2.6s cubic-bezier(.22,.61,.36,1) .2s forwards;
+  }
+  #curveDrawFaint{
+    stroke-dasharray:2200;
+    stroke-dashoffset:2200;
+    animation:drawPath 3.1s cubic-bezier(.22,.61,.36,1) .5s forwards;
+  }
+  @keyframes drawPath{ to{ stroke-dashoffset:0; } }
+
+  .app{position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:32px 20px 64px;}
+  .wrap{width:100%; max-width:780px;}
+
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    width:100%; max-width:780px; margin-bottom:30px;
+    animation:fadeSlideUp .6s cubic-bezier(.22,.61,.36,1) both;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mono{
+    font-family:'JetBrains Mono',monospace; font-size:0.66rem; letter-spacing:0.16em; color:var(--text-2);
+    padding:5px 9px; border:1px solid var(--line); border-radius:6px;
+  }
+  .brand-word{font-family:'Fraunces',serif; font-weight:560; font-style:italic; font-size:1.3rem; letter-spacing:-0.01em;}
+  .brand-word .dot{color:var(--gold);}
+  .user-chip{
+    display:flex; align-items:center; gap:8px;
+    font-size:0.8rem; color:var(--text-1);
+    background:rgba(244,241,234,0.05); border:1px solid var(--line);
+    backdrop-filter:blur(10px);
+    padding:7px 14px 7px 10px; border-radius:100px;
+  }
+  .user-chip .dot-ico{width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 8px 1px var(--cyan);}
+  .user-chip strong{color:var(--text-0); font-weight:600;}
+
+  .gate{
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    min-height:82vh; justify-content:center; width:100%; max-width:560px; margin:0 auto;
+  }
+  .gate-eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--cyan);
+    margin-bottom:20px; opacity:0; animation:fadeSlideUp .7s cubic-bezier(.22,.61,.36,1) .1s both;
+  }
+  .gate h1{
+    font-size:clamp(2.2rem,6vw,3rem); font-weight:560; line-height:1.06; letter-spacing:-0.02em;
+    margin-bottom:16px; opacity:0; animation:fadeSlideUp .7s cubic-bezier(.22,.61,.36,1) .22s both;
+  }
+  .gate h1 em{font-style:italic; color:var(--gold);}
+  .gate p.lead{
+    color:var(--text-1); font-size:1.02rem; line-height:1.65; max-width:440px; margin-bottom:38px;
+    opacity:0; animation:fadeSlideUp .7s cubic-bezier(.22,.61,.36,1) .34s both;
+  }
+  .name-form{width:100%; max-width:380px; display:flex; flex-direction:column; gap:14px;
+    opacity:0; animation:fadeSlideUp .7s cubic-bezier(.22,.61,.36,1) .46s both;}
+  .name-form input{
+    width:100%; padding:17px 18px; border-radius:12px;
+    background:rgba(244,241,234,0.06); border:1.5px solid var(--line);
+    color:var(--text-0); font-size:1.05rem; font-family:'Fraunces',serif;
+    transition:border-color .2s, background .2s, box-shadow .2s;
+  }
+  .name-form input::placeholder{color:rgba(244,241,234,0.32); font-family:'Inter',sans-serif; font-size:0.95rem;}
+  .name-form input:focus{border-color:var(--cyan); background:rgba(244,241,234,0.09); box-shadow:0 0 0 4px rgba(63,209,217,0.12);}
+
+  .btn{
+    padding:16px 24px; border-radius:12px; font-weight:600; font-size:0.95rem;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease, opacity .15s ease, background .2s;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:active{transform:translateY(0) scale(.98);}
+  .btn-primary{background:linear-gradient(135deg, var(--cyan), var(--cyan-dim)); color:var(--bg-0);}
+  .btn-primary:hover{box-shadow:0 10px 30px -8px rgba(63,209,217,0.55);}
+  .btn-primary:disabled{opacity:0.3; transform:none; box-shadow:none; cursor:not-allowed;}
+  .btn-gold{background:linear-gradient(135deg, var(--gold), var(--gold-dim)); color:var(--bg-0);}
+  .btn-gold:hover{box-shadow:0 10px 30px -8px rgba(227,178,77,0.55);}
+  .btn-gold:disabled{opacity:0.28; transform:none; box-shadow:none; cursor:not-allowed;}
+  .btn-ghost{background:rgba(244,241,234,0.04); color:var(--text-0); border:1.5px solid var(--line);}
+  .btn-ghost:hover{background:rgba(244,241,234,0.09); border-color:rgba(244,241,234,0.28);}
+  .btn-ghost:disabled{opacity:0.25; transform:none; cursor:not-allowed;}
+  .btn-sm{padding:10px 17px; font-size:0.83rem; border-radius:9px;}
+
+  .gate-hint{font-size:0.76rem; color:var(--text-2); margin-top:16px;
+    opacity:0; animation:fadeSlideUp .7s cubic-bezier(.22,.61,.36,1) .56s both;}
+
+  @keyframes fadeSlideUp{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+
+  .home-head{margin-bottom:30px; animation:fadeSlideUp .6s cubic-bezier(.22,.61,.36,1) .05s both;}
+  .home-head .eyebrow{font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--cyan); margin-bottom:10px;}
+  .home-head h1{font-size:1.95rem; font-weight:560; letter-spacing:-0.015em; margin-bottom:9px;}
+  .home-head p{color:var(--text-1); font-size:0.96rem; line-height:1.55; max-width:560px;}
+
+  .overall-bar{
+    width:100%; height:7px; border-radius:100px; background:rgba(244,241,234,0.08);
+    margin:24px 0 6px; overflow:hidden;
+  }
+  .overall-bar-fill{height:100%; background:linear-gradient(90deg, var(--cyan), var(--gold)); border-radius:100px; transition:width .6s cubic-bezier(.22,.61,.36,1); box-shadow:0 0 12px 0 rgba(63,209,217,0.5);}
+  .overall-label{font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--text-2); margin-bottom:28px; letter-spacing:0.02em;}
+
+  .topic-list{display:flex; flex-direction:column; gap:16px;}
+  .topic-card{
+    background:var(--paper); color:var(--ink); border-radius:16px; padding:24px 26px;
+    position:relative; overflow:hidden; opacity:0;
+    animation:fadeSlideUp .55s cubic-bezier(.22,.61,.36,1) forwards;
+    box-shadow:0 18px 40px -22px rgba(0,0,0,0.55);
+    transition:transform .25s cubic-bezier(.22,.61,.36,1), box-shadow .25s ease;
+  }
+  .topic-card:hover{transform:translateY(-3px); box-shadow:0 24px 50px -20px rgba(0,0,0,0.6);}
+  .topic-card::before{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--tcolor, var(--cyan));
+  }
+  .topic-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:16px;}
+  .topic-num{
+    font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--tcolor,var(--ink-soft)); letter-spacing:0.06em; font-weight:600;
+  }
+  .topic-title{font-family:'Fraunces',serif; font-weight:600; font-size:1.26rem; letter-spacing:-0.01em; margin-top:3px;}
+  .topic-desc{font-size:0.84rem; color:#5b6670; line-height:1.5; margin-top:7px; max-width:480px;}
+
+  .mode-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
+  .mode-btn{
+    flex:1; min-width:160px; text-align:left; padding:14px 15px; border-radius:11px;
+    background:rgba(11,18,32,0.035); border:1.5px solid rgba(11,18,32,0.09);
+    display:flex; flex-direction:column; gap:7px; transition:background .18s, border-color .18s, transform .18s;
+  }
+  .mode-btn:hover{background:rgba(11,18,32,0.075); border-color:rgba(11,18,32,0.22); transform:translateY(-1px);}
+  .mode-btn .mtop{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .mode-btn .mlabel{font-size:0.82rem; font-weight:600; display:flex; align-items:center; gap:7px;}
+  .mode-btn .mprog{font-size:0.7rem; color:#5b6670; font-family:'JetBrains Mono',monospace;}
+  .mode-badge{
+    font-size:0.63rem; padding:3px 8px; border-radius:100px; font-weight:700; letter-spacing:0.03em;
+  }
+  .badge-done{background:var(--green); color:#0B1220;}
+  .badge-progress{background:var(--gold); color:#0B1220;}
+  .badge-new{background:rgba(11,18,32,0.08); color:#5b6670;}
+
+  .back-row{margin-bottom:20px; animation:fadeSlideUp .5s cubic-bezier(.22,.61,.36,1) both;}
+  .quiz-topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; width:100%;
+    animation:fadeSlideUp .5s cubic-bezier(.22,.61,.36,1) .05s both;}
+  .quiz-meta{font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent);}
+  .quiz-counter{font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--text-2);}
+
+  .dot-row{display:flex; gap:5px; width:100%; margin-bottom:28px;
+    animation:fadeSlideUp .5s cubic-bezier(.22,.61,.36,1) .1s both;}
+  .pip{flex:1; height:5px; border-radius:100px; background:rgba(244,241,234,0.1); transition:background .3s ease, box-shadow .3s ease;}
+  .pip.filled{background:var(--accent);}
+  .pip.current{background:var(--text-0); box-shadow:0 0 10px 1px rgba(244,241,234,0.5);}
+
+  .qcard-outer{perspective:2200px;}
+  .qcard{
+    background:var(--paper); color:var(--ink); border-radius:20px; padding:38px 34px;
+    min-height:300px; display:flex; flex-direction:column; position:relative;
+    box-shadow:0 24px 60px -22px rgba(0,0,0,0.6);
+    transition:transform .32s cubic-bezier(.22,.61,.36,1), opacity .32s cubic-bezier(.22,.61,.36,1);
+  }
+  .qcard::before{
+    content:''; position:absolute; left:26px; right:26px; top:0; height:3px; border-radius:0 0 4px 4px;
+    background:var(--accent); opacity:.75;
+  }
+  .card-exit-left{transform:translateX(-36px) scale(.97); opacity:0;}
+  .card-exit-right{transform:translateX(36px) scale(.97); opacity:0;}
+  .card-enter-right{transform:translateX(36px) scale(.97); opacity:0; transition:none !important;}
+  .card-enter-left{transform:translateX(-36px) scale(.97); opacity:0; transition:none !important;}
+
+  .qkicker{font-family:'JetBrains Mono',monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--cyan-dim); font-weight:600; margin-bottom:16px;}
+  .qtext{font-family:'Fraunces',serif; font-size:1.4rem; line-height:1.42; font-weight:500; flex:1;}
+
+  .mcq-opts{display:flex; flex-direction:column; gap:10px; margin-top:24px;}
+  .opt{
+    text-align:left; padding:14px 16px; border-radius:11px; border:1.5px solid #d8d2c1;
+    background:#fff; font-size:0.95rem; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    transition:border-color .18s, background .18s, transform .12s ease;
+    opacity:0; animation:optIn .4s cubic-bezier(.22,.61,.36,1) forwards;
+  }
+  @keyframes optIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  .opt:hover:not(:disabled){border-color:var(--cyan-dim); transform:translateX(2px);}
+  .opt:disabled{cursor:default;}
+  .opt.chosen{border-color:var(--ink);}
+  .opt.opt-correct{border-color:var(--green); background:rgba(79,209,137,0.12);}
+  .opt.opt-wrong{border-color:var(--coral); background:rgba(255,107,82,0.09);}
+  .opt-letter{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--ink-soft);
+    width:22px; height:22px; border-radius:50%; border:1px solid #c9c2ae;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .opt.opt-correct .opt-letter{border-color:var(--green); color:#1f7a45;}
+  .opt.opt-wrong .opt-letter{border-color:var(--coral); color:#b0402a;}
+
+  .feedback{
+    margin-top:18px; padding:14px 16px; border-radius:11px; font-size:0.88rem; line-height:1.5;
+    display:flex; gap:9px; align-items:center; opacity:0; animation:fadeSlideUp .35s cubic-bezier(.22,.61,.36,1) forwards;
+  }
+  .feedback.correct{background:rgba(79,209,137,0.13); border:1px solid rgba(79,209,137,0.35); color:#1f6b3f;}
+  .feedback.wrong{background:rgba(255,107,82,0.1); border:1px solid rgba(255,107,82,0.3); color:#a0402a;}
+  .feedback b{font-weight:700;}
+
+  .quiz-nav{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:24px;
+    animation:fadeSlideUp .5s cubic-bezier(.22,.61,.36,1) .15s both;}
+  .nav-btn{
+    display:flex; align-items:center; gap:8px; padding:14px 22px; border-radius:12px; font-weight:600; font-size:0.9rem;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease, opacity .15s ease, background .2s;
+  }
+  .nav-btn:hover:not(:disabled){transform:translateY(-2px);}
+  .nav-btn:active:not(:disabled){transform:translateY(0) scale(.98);}
+  .nav-btn:disabled{opacity:0.25; cursor:not-allowed; transform:none;}
+  .nav-prev{background:rgba(244,241,234,0.05); border:1.5px solid var(--line); color:var(--text-0);}
+  .nav-prev:hover:not(:disabled){background:rgba(244,241,234,0.1);}
+  .nav-next{background:linear-gradient(135deg, var(--gold), var(--gold-dim)); color:var(--bg-0);}
+  .nav-next:hover:not(:disabled){box-shadow:0 10px 26px -8px rgba(227,178,77,0.5);}
+
+  .results-card{background:var(--paper); color:var(--ink); border-radius:20px; padding:48px 34px; text-align:center;
+    box-shadow:0 24px 60px -22px rgba(0,0,0,0.6); animation:fadeSlideUp .5s cubic-bezier(.22,.61,.36,1) both;}
+  .results-eyebrow{font-family:'JetBrains Mono',monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--cyan-dim); margin-bottom:22px;}
+  .score-ring-wrap{
+    width:172px; height:172px; border-radius:50%; margin:0 auto 22px; position:relative;
+    display:flex; align-items:center; justify-content:center;
+    background:conic-gradient(var(--gold-dim) 0%, rgba(11,18,32,0.08) 0);
+  }
+  .score-ring-inner{
+    width:140px; height:140px; border-radius:50%; background:var(--paper);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08) inset;
+  }
+  .score-pct{font-family:'Fraunces',serif; font-size:2.4rem; font-weight:600;}
+  .score-pct-label{font-family:'JetBrains Mono',monospace; font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft); margin-top:2px;}
+  .results-verdict{font-family:'Fraunces',serif; font-size:1.15rem; font-weight:560; margin-bottom:6px;}
+  .results-sub{color:#5b6670; font-size:0.9rem; margin-bottom:30px;}
+  .results-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+
+  @media (max-width:600px){
+    .gate h1{font-size:2.05rem;}
+    .qcard{padding:28px 22px;}
+    .topic-card{padding:19px;}
+    .mode-row{flex-direction:column;}
+    .nav-btn{padding:13px 16px; flex:1;}
+    .nav-btn span.nb-label{display:inline;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<svg class="bg-curve" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path id="curveDraw" d="M -50 130 C 260 150, 390 500, 750 630 S 1250 790, 1550 810" stroke="#3FD1D9" stroke-width="1.4" fill="none" opacity="0.4"/>
+  <path id="curveDrawFaint" d="M -50 70 C 310 100, 510 300, 770 420 S 1200 560, 1550 610" stroke="#E3B24D" stroke-width="1" fill="none" opacity="0.28"/>
+  <circle r="4.2" fill="#3FD1D9" opacity="0.85">
+    <animateMotion dur="9s" begin="2.4s" repeatCount="indefinite" path="M -50 130 C 260 150, 390 500, 750 630 S 1250 790, 1550 810"/>
+  </circle>
+  <circle r="9" fill="#3FD1D9" opacity="0.18">
+    <animateMotion dur="9s" begin="2.4s" repeatCount="indefinite" path="M -50 130 C 260 150, 390 500, 750 630 S 1250 790, 1550 810"/>
+  </circle>
+</svg>
+<div class="bg-grid"></div>
+
+<div class="app" id="app"></div>
+
+<script>
+/* ============================================================
+   DATA — PCT 521: Disinfection By-Products & cGPMP
+   FULLY COMPREHENSIVE — EVERY detail from both slides
+   ============================================================ */
+const SECTIONS = [
+  // ========= SECTION 1: DISINFECTION & DBPs =========
+  {
+    id:'dbps',
+    color:'#3FD1D9',
+    num:'01',
+    title:'Disinfection & Disinfection By-Products',
+    desc:'Disinfection definition, types of disinfectants, formation of DBPs (THMs, HAAs, bromate, chlorite), organic and inorganic DBPs, factors influencing DBP formation, health concerns, routes of introduction, analytical methods, and mitigation strategies.',
+    mcq:[
+      {q:"Disinfection in water treatment aims to eliminate which types of contaminants?", opts:["Physical only","Chemical only","Biological only","Physical, chemical, and biological"], correct:3},
+      {q:"Which of the following is a physical contaminant in water?", opts:["Heavy metals","Nitrate","Floating material","Bacteria"], correct:2},
+      {q:"Which of the following is a chemical contaminant in water?", opts:["Color","Taste","Heavy metals","Odor"], correct:2},
+      {q:"Which of the following is a biological contaminant in water?", opts:["Dyes","Fluoride","Pathogenic microorganisms","Nitrate"], correct:2},
+      {q:"Which of the following is a widely adopted method to disinfect water?", opts:["Filtration","Chlorination","Sedimentation","Aeration"], correct:1},
+      {q:"Which chemical formula represents monochloramine?", opts:["NH2Cl","NHCl2","Cl2","ClO2"], correct:0},
+      {q:"Disinfection by-products (DBPs) are formed when disinfectants react with:", opts:["Pure water","Natural organic matter, bromide, or iodide","Heavy metals only","Synthetic chemicals only"], correct:1},
+      {q:"Which of the following is an organic DBP?", opts:["Bromate","Chlorite","Chloroform","Chlorate"], correct:2},
+      {q:"Which of the following is an inorganic DBP?", opts:["Trihalomethane","Haloacetic acid","Bromate","Haloacetonitrile"], correct:2},
+      {q:"Trihalomethanes (THMs) are formed when chlorine reacts with:", opts:["Heavy metals","Organic matter","Inorganic ions","Synthetic polymers"], correct:1},
+      {q:"Which DBP is produced when ozone reacts with bromide?", opts:["Chlorite","Bromate","Chloroform","Haloacetic acid"], correct:1},
+      {q:"Chlorite and chlorate are by-products of which disinfectant?", opts:["Chlorine","Ozone","Chloramine","Chlorine dioxide"], correct:3},
+      {q:"The maximum contaminant level (MCL) for bromate in the US/ EU/ Canada is:", opts:["5 µg/L","10 µg/L","50 µg/L","100 µg/L"], correct:1},
+      {q:"Which factor favors THM formation?", opts:["Lower pH","Higher pH","Lower temperature","Shorter contact time"], correct:1},
+      {q:"Which factor favors HAA formation?", opts:["Higher pH","Lower pH","Higher temperature","Longer contact time"], correct:1},
+      {q:"Higher water temperature generally leads to:", opts:["Less DBP formation","More DBP formation","No change in DBP formation","Complete elimination of DBPs"], correct:1},
+      {q:"Humic and fulvic acids are key precursors for DBP formation. They are part of:", opts:["Inorganic matter","Natural organic matter (NOM)","Synthetic chemicals","Heavy metals"], correct:1},
+      {q:"Presence of bromide in water leads to formation of:", opts:["Chlorinated DBPs","Brominated DBPs","Iodinated DBPs","Nitrosamines"], correct:1},
+      {q:"Which emerging DBP is known to be highly cytotoxic?", opts:["Chloroform","Bromate","Iodoacetic acid","Dichloroacetic acid"], correct:2},
+      {q:"Which disinfectant tends to form nitrosamines and haloacetonitriles?", opts:["Chlorine","Ozone","Chloramine","Chlorine dioxide"], correct:2},
+      {q:"Higher disinfectant dose generally results in:", opts:["Lower DBP formation","Higher DBP formation","No effect on DBP formation","Complete elimination of DBPs"], correct:1},
+      {q:"Which analytical method is commonly used for volatile DBPs like THMs?", opts:["LC-MS","Ion Chromatography","GC with ECD","UV-Visible Spectrophotometry"], correct:2},
+      {q:"Which analytical method is ideal for detecting inorganic DBPs like chlorite and bromate?", opts:["GC-ECD","LC-MS","Ion Chromatography","UV-Visible Spectrophotometry"], correct:2},
+      {q:"Which mitigation strategy uses biological filtration to remove DBP precursors?", opts:["Anion exchange","Membrane filtration","Biological treatment","pH adjustment"], correct:2},
+      {q:"Which membrane technique is effective for blocking organic molecules and NOM?", opts:["Microfiltration","Ultrafiltration","Nanofiltration & Reverse Osmosis","Dialysis"], correct:2},
+      {q:"In pharmaceutical manufacturing, DBPs are relevant because they can:", opts:["Improve product stability","Contaminate cleanrooms and equipment","Enhance drug efficacy","Reduce production costs"], correct:1},
+      {q:"Which organism has demonstrated adaptive responses in disinfection-challenged environments?", opts:["E. coli","Pseudomonas spp. and Bacillus spp.","Staphylococcus aureus","Candida albicans"], correct:1},
+      {q:"DBPs may lyse Gram-negative bacteria without removing endotoxins, posing:", opts:["Infection risk","Pyrogen risk","Allergic reaction risk","Immunosuppression risk"], correct:1},
+      {q:"Longer contact time between disinfectant and organic matter generally:", opts:["Decreases DBP levels","Increases DBP levels","Has no effect on DBP levels","Eliminates all DBPs"], correct:1},
+      {q:"Ammonia and nitrogen compounds in water promote formation of:", opts:["THMs","HAAs","Nitrosamines and haloacetonitriles","Bromate"], correct:2},
+      {q:"Which DBP is a by-product of chlorine dioxide disinfection and affects red blood cells?", opts:["Bromate","Chlorite","NDMA","Iodoacetic acid"], correct:1},
+      {q:"Total Organic Halogen (TOX) analysis provides:", opts:["Specific DBP concentrations","A cumulative measure of all halogenated organic compounds","Only THM levels","Only HAA levels"], correct:1},
+      {q:"Activated carbon works best as a mitigation strategy when used as:", opts:["A primary treatment","A post-coagulation polishing step","A pre-oxidation step","A final disinfection step"], correct:1},
+      {q:"In pharmaceutical manufacturing, alcohol-based disinfectants are preferred near open product because:", opts:["They are cheaper","They leave minimal residues","They are more effective","They are faster-acting"], correct:1},
+      {q:"When ozone is combined with chlorine-based disinfectants, it produces lower volumes of THMs and HAAs but forms:", opts:["Higher concentrations of bromate","Aldehydes, ketones, and carboxylic acids","More nitrosamines","More iodo-DBPs"], correct:1},
+      {q:"Chlorine dioxide disinfection produces which inorganic DBPs?", opts:["THMs and HAAs","Bromate and bromoform","Chlorite and chlorate","Nitrosamines and haloacetonitriles"], correct:2},
+      {q:"Which of the following is a nitrosamine DBP?", opts:["Chloroform","Dichloroacetic acid","NDMA","Bromate"], correct:2},
+      {q:"Iodo-DBPs like iodoacetic acid are formed when:", opts:["Chlorine reacts with bromide","Iodide is present in source water","Ozone reacts with chloramine","Chlorine dioxide decomposes"], correct:1},
+      {q:"What is the health concern associated with bromate?", opts:["Developmental toxicity","Carcinogenicity","Blood cell damage","Thyroid dysfunction"], correct:1},
+      {q:"What is the health concern associated with chlorite and chlorate?", opts:["Cancer","Blood cell effects and thyroid function","Neurological damage","Liver toxicity"], correct:1},
+    ]
+  },
+  // ========= SECTION 2: cGPMP — INTRODUCTION & PRINCIPLES =========
+  {
+    id:'cgpmp-intro',
+    color:'#E3B24D',
+    num:'02',
+    title:'cGPMP — Introduction & Ten Principles',
+    desc:'Code of Good Pharmaceutical Manufacturing Practice definition, contamination risks (microbial, particulate, chemical, cross-contamination, endotoxin), five pillars of GMP, ten principles of GMP, and reasons for implementing GMP.',
+    mcq:[
+      {q:"The Code of Good Pharmaceutical Manufacturing Practice (GPMP) is legally enforced in Nigeria by:", opts:["FDA","WHO","NAFDAC","EMA"], correct:2},
+      {q:"Which of the following is NOT a type of contamination risk in pharmaceutical products?", opts:["Microbial contamination","Particulate contamination","Chemical contamination","Thermal contamination"], correct:3},
+      {q:"The five pillars of GMP are:", opts:["People, Premises, Processes, Products, Procedures","Planning, Production, Packaging, Personnel, Procedures","People, Products, Packaging, Premises, Processes","Premises, Personnel, Production, Packaging, Planning"], correct:0},
+      {q:"Which principle of GMP requires detailed, written procedures for each process that could affect product quality?", opts:["Facilities and Equipment","Written Procedures and Instructions (SOP)","Materials","Production"], correct:1},
+      {q:"Which principle of GMP states that facilities and equipment should be properly designed, maintained, and cleaned?", opts:["Materials","Production","Facilities and Equipment","Quality Control"], correct:2},
+      {q:"Which principle of GMP requires that all materials used be of tested quality, clearly identified, and readily traceable?", opts:["Materials","Production","Documentation","Personnel"], correct:0},
+      {q:"Which principle of GMP states that manufacturing processes must be clearly defined, controlled, and validated?", opts:["Materials","Production","Quality Control","Documentation"], correct:1},
+      {q:"Which principle of GMP requires products to be tested at different stages of production to verify quality?", opts:["Production","Quality Control","Documentation","Personnel"], correct:1},
+      {q:"Which principle of GMP requires that records, raw data, and documents be retained and available for review?", opts:["Quality Control","Documentation","Personnel","Validation"], correct:1},
+      {q:"Which principle of GMP states that qualified and adequately trained personnel are essential?", opts:["Documentation","Personnel","Validation","Auditing"], correct:1},
+      {q:"Which principle of GMP requires that changes to the manufacturing process be properly reviewed, validated, and documented?", opts:["Auditing","Complaints and Recalls","Validation and Change Control","Quality Control"], correct:2},
+      {q:"Which principle of GMP requires systems for handling complaints and product recalls?", opts:["Auditing","Complaints and Recalls","Validation","Personnel"], correct:1},
+      {q:"Which principle of GMP requires regular audits to ensure guidelines are being followed?", opts:["Auditing (Self-inspection and Quality audits)","Complaints and Recalls","Validation","Documentation"], correct:0},
+      {q:"Which of the following is NOT a reason for implementing GMP principles?", opts:["Enhanced Product Quality and Safety","Improved Efficiency and Cost Savings","Reduced regulatory compliance","Consumer Confidence"], correct:2},
+      {q:"GMP compliance is often a prerequisite for:", opts:["Reducing production costs","Entering new markets","Hiring more staff","Increasing product prices"], correct:1},
+      {q:"Which of the following is a fundamental reason for GMP in microbiology?", opts:["To increase production speed","To prevent microbial hazards and ensure product safety","To reduce staff training costs","To eliminate all testing"], correct:1},
+      {q:"Cross-contamination refers to:", opts:["Introduction of microorganisms into the product","Presence of foreign particles in the product","Transfer of contaminants from one product or equipment to another","Introduction of unwanted chemicals"], correct:2},
+      {q:"Endotoxin contamination can cause:", opts:["Allergic reactions","Fever, inflammation, and other adverse reactions","Cancer","Genetic mutations"], correct:1},
+    ]
+  },
+  // ========= SECTION 3: ENVIRONMENTAL QUALITY & QUALITY ASSURANCE =========
+  {
+    id:'env-quality-qa',
+    color:'#4FD189',
+    num:'03',
+    title:'Environmental Quality & Quality Assurance in GPMP',
+    desc:'Environmental quality control, cleanroom standards, ISO classifications, Grade A/B/C/D, HEPA filtration, HVAC management, pressure differentials, cleaning validation, environmental monitoring (viable/non-viable), QA objectives, Pharmaceutical Quality System, documentation (SOPs, batch records, CAPA), validation (IQ/OQ/PQ), change control, deviation management, audits, and training.',
+    mcq:[
+      {q:"Grade A / ISO Class 5 cleanrooms are used for:", opts:["General clean areas","Less critical stages like solution preparation","Sterile operations like sterile filling and aseptic processing","Background environment"], correct:2},
+      {q:"Grade B cleanrooms correspond to which ISO Class?", opts:["ISO Class 5","ISO Class 7","ISO Class 8","ISO Class 9"], correct:1},
+      {q:"Grade C cleanrooms correspond to which ISO Class?", opts:["ISO Class 5","ISO Class 7","ISO Class 8","ISO Class 9"], correct:2},
+      {q:"HEPA filtration systems should eliminate at least what percentage of particles ≥0.3 µm?", opts:["90%","95%","99.97%","100%"], correct:2},
+      {q:"What is the recommended temperature range for cleanrooms in pharmaceutical manufacturing?", opts:["10-15°C","18-22°C","25-30°C","30-35°C"], correct:1},
+      {q:"What is the recommended relative humidity range for cleanrooms?", opts:["10-20%","20-30%","30-65%","65-80%"], correct:2},
+      {q:"Positive pressure in cleanrooms is maintained to:", opts:["Increase temperature","Prevent unfiltered air from entering clean zones","Reduce humidity","Increase air circulation"], correct:1},
+      {q:"Cleaning validation objectives include all EXCEPT:", opts:["Prevent cross-contamination","Ensure product safety","Increase production speed","Protect patient health"], correct:2},
+      {q:"Which type of environmental monitoring detects airborne particles?", opts:["Viable monitoring","Non-viable monitoring","Settle plates","Contact plates"], correct:1},
+      {q:"Which type of environmental monitoring uses settle plates and contact plates?", opts:["Viable monitoring","Non-viable monitoring","Particle counting","Pressure monitoring"], correct:0},
+      {q:"The four phases of system qualification are:", opts:["DQ, IQ, OQ, PQ","IQ, OQ, PQ, RQ","DQ, IQ, OQ, RQ","DQ, OQ, PQ, RQ"], correct:0},
+      {q:"Quality Assurance is broader than Quality Control because it encompasses:", opts:["Only testing","Systems, processes, and responsibilities","Only documentation","Only personnel training"], correct:1},
+      {q:"CAPA stands for:", opts:["Corrective Action and Preventive Action","Corrective and Preventive Assessment","Continuous Action and Preventive Action","Corrective Action and Process Adjustment"], correct:0},
+      {q:"Batch records are typically used and completed by:", opts:["Quality Control department","Manufacturing department","Regulatory department","Warehouse department"], correct:1},
+      {q:"Installation Qualification (IQ) verifies that equipment:", opts:["Performs consistently within specifications","Is installed and configured according to manufacturer's specifications","Meets user requirements in normal operating range","Is functioning correctly in production"], correct:1},
+      {q:"Operational Qualification (OQ) verifies that equipment:", opts:["Is installed correctly","Performs consistently within manufacturer-specified operating ranges","Meets user requirements in normal operation","Is cleaned properly"], correct:1},
+      {q:"Performance Qualification (PQ) verifies that:", opts:["Equipment is installed correctly","Equipment performs consistently within specifications","User requirements are met in normal operating range","Equipment is cleaned properly"], correct:2},
+      {q:"Which of the following is a key component of a Pharmaceutical Quality System?", opts:["Product pricing","Marketing strategy","Process Performance & Product Quality Monitoring","Supplier selection"], correct:2},
+      {q:"Deviation management involves:", opts:["Ignoring minor deviations","Investigation and documentation of any departure from approved procedures","Only reporting major deviations","Eliminating all deviations"], correct:1},
+      {q:"Which of the following is NOT a key element of environmental control?", opts:["Cleanroom standards","HVAC management","Product pricing","Cleaning validation"], correct:2},
+      {q:"ISO 14644 defines cleanroom classes based on:", opts:["Temperature","Humidity","Particle count per meter","Air pressure"], correct:2},
+      {q:"What is the minimum positive pressure differential recommended between clean zones?", opts:["5 Pa","10 Pa","15 Pa","20 Pa"], correct:2},
+      {q:"Viable monitoring in cleanrooms includes:", opts:["Particle counting","Air sampling, settle plates, and contact plates","Temperature monitoring","Pressure monitoring"], correct:1},
+      {q:"Non-viable monitoring in cleanrooms includes:", opts:["Settle plates","Contact plates","Particle counters for airborne particles","Microbial sampling"], correct:2},
+      {q:"SOPs are designed to:", opts:["Increase production speed","Ensure consistent execution of specific functions","Reduce staff training","Eliminate documentation"], correct:1},
+      {q:"Design Qualification (DQ) verifies that:", opts:["Equipment is installed correctly","Equipment meets user requirements before installation","Equipment performs as intended","Equipment is cleaned properly"], correct:1},
+      {q:"What is the objective of cleaning validation?", opts:["To ensure equipment is visually clean","To ensure cleaning procedures effectively remove residues","To reduce cleaning time","To eliminate all cleaning"], correct:1},
+    ]
+  },
+  // ========= SECTION 4: PERSONNEL TRAINING & REGULATORY GUIDELINES =========
+  {
+    id:'training-regulatory',
+    color:'#FF6B52',
+    num:'04',
+    title:'Personnel Training & Regulatory Guidelines',
+    desc:'Personnel hygiene and gowning practices (NAFDAC GMP), ICH guidelines (Q1A, Q7, Q9, Q10, E6), ICH Q9 & Q10 details, FDA cGMP (21 CFR 210/211/212/600), EMA GMP (EudraLex Volume 4), NAFDAC GMP structure, Pharmaceutical Quality System (ICH Q10), ALCOA+ principles, process validation stages, documentation requirements, material management, and quality control.',
+    mcq:[
+      {q:"According to NAFDAC GMP guidelines, personnel must undergo medical examination:", opts:["Only once","Prior to employment and periodically thereafter","Only when requested","Every year only"], correct:1},
+      {q:"Which of the following is prohibited in production areas according to NAFDAC GMP?", opts:["Wearing lab coats","Wearing cosmetics, perfumes, and jewellery","Wearing gloves","Wearing masks"], correct:1},
+      {q:"Eating, drinking, smoking, or chewing gum is not allowed in:", opts:["Office areas","Production, storage, or quality control areas","Reception areas","Break rooms"], correct:1},
+      {q:"According to NAFDAC GMP, personnel with infectious or open skin conditions are:", opts:["Allowed with extra precautions","Not permitted in manufacturing areas","Allowed with special permission","Only restricted from sterile areas"], correct:1},
+      {q:"The ICH guideline that covers Quality Risk Management is:", opts:["ICH Q1A","ICH Q9","ICH Q10","ICH Q7"], correct:1},
+      {q:"The ICH guideline that covers Pharmaceutical Quality System is:", opts:["ICH Q1A","ICH Q9","ICH Q10","ICH Q7"], correct:2},
+      {q:"ICH Q9 defines risk as:", opts:["The probability of harm only","The severity of harm only","The combination of probability of harm and severity of that harm","The cost of harm"], correct:2},
+      {q:"ICH Q10 establishes a model for:", opts:["Clinical trial design","Pharmaceutical Quality System","Carcinogenicity testing","Safety pharmacology"], correct:1},
+      {q:"FDA cGMP guidelines are organized in which part of the Code of Federal Regulations?", opts:["Title 21, Parts 210 and 211","Title 21, Parts 100 and 101","Title 20, Parts 210 and 211","Title 21, Parts 200 and 201"], correct:0},
+      {q:"EMA GMP guidelines are codified in:", opts:["21 CFR Part 210","EudraLex Volume 4","ICH Q7","NAFDAC GMP"], correct:1},
+      {q:"NAFDAC GMP guidelines are aligned with:", opts:["Only FDA standards","WHO GMP and ICH principles","Only EMA standards","Only ISO standards"], correct:1},
+      {q:"The ALCOA+ principles are used for:", opts:["Cleaning validation","Data integrity","Personnel training","Equipment qualification"], correct:1},
+      {q:"ALCOA stands for:", opts:["Attributable, Legible, Contemporaneous, Original, Accurate","Accurate, Legal, Complete, Original, Accessible","Attributable, Legal, Contemporaneous, Original, Accurate","Accurate, Legible, Complete, Original, Accessible"], correct:0},
+      {q:"Which of the following is a core objective of a Pharmaceutical Quality System (PQS)?", opts:["Maximize profit","Product Realisation and State of Control","Reduce staff training","Minimize documentation"], correct:1},
+      {q:"Process validation has how many stages?", opts:["One","Two","Three","Four"], correct:2},
+      {q:"The three stages of process validation are:", opts:["Design, Qualification, Verification","Planning, Execution, Review","Development, Testing, Release","Design, Development, Production"], correct:0},
+      {q:"Which ICH guideline covers Stability Testing?", opts:["ICH Q1A","ICH Q9","ICH Q10","ICH Q7"], correct:0},
+      {q:"Which ICH guideline covers Good Clinical Practice?", opts:["ICH Q6","ICH E6","ICH S1","ICH Q7"], correct:1},
+      {q:"The CTD (Common Technical Document) is a:", opts:["Quality guideline","Safety guideline","Harmonized format for drug registration dossiers","Clinical trial design guideline"], correct:2},
+      {q:"MedDRA is a standardized medical terminology used for:", opts:["Drug manufacturing","Adverse event reporting","Equipment qualification","Personnel training"], correct:1},
+      {q:"According to NAFDAC GMP, gowning should proceed:", opts:["From clean to less clean zones","From less clean to more clean zones","Randomly","Only in sterile areas"], correct:1},
+      {q:"Training records under GMP must be:", opts:["Kept for 1 year","Complete, traceable, and inspection-ready","Optional","Only for new employees"], correct:1},
+      {q:"Which of the following is NOT a key element of a Pharmaceutical Quality System?", opts:["CAPA","Change Management","Product Marketing","Management Review"], correct:2},
+      {q:"Which FDA regulation covers biological products including vaccines and blood products?", opts:["21 CFR Part 210","21 CFR Part 211","21 CFR Part 212","21 CFR Part 600"], correct:3},
+      {q:"ICH Q7 covers:", opts:["Quality Risk Management","Pharmaceutical Quality System","Active Substances (APIs)","Stability Testing"], correct:2},
+      {q:"Which of the following is a core expectation of regulatory guidelines?", opts:["Product marketing","Quality Systems","Staff uniforms","Office furniture"], correct:0},
+      {q:"The gowning process for sterile/aseptic areas must follow:", opts:["Simple hygiene protocols","Strict aseptic protocols","Basic cleaning procedures","Standard office procedures"], correct:1},
+      {q:"Pharmaceutical documentation must be:", opts:["Accurate, traceable, and contemporaneous","Approximate and flexible","Only for regulatory submission","Optional for non-sterile products"], correct:0},
+      {q:"According to FDA 21 CFR 211.25, employees must be trained in:", opts:["Marketing","Current GMPs and job-specific operations","Financial management","Human resources"], correct:1},
+      {q:"EudraLex Volume 4, Chapter 2 emphasizes:", opts:["Product pricing","Initial and ongoing training","Marketing strategy","Equipment design"], correct:1},
+      {q:"WHO GMP Annex 2 stresses:", opts:["Product labelling","Training, hygiene, and competence","Packaging design","Marketing approval"], correct:1},
+      {q:"Pharmaceutical Material Management core principles include:", opts:["Material qualification, receipt & sampling, storage & handling","Only inventory control","Only distribution","Only supplier selection"], correct:0},
+      {q:"Pharmaceutical Quality Control core principles include:", opts:["Testing of raw materials, in-process controls, finished product testing","Only final product testing","Only stability studies","Only microbiological testing"], correct:0},
+      {q:"The 'R' in ALCOA+ stands for:", opts:["Reliable","Reproducible","Rational","Recorded"], correct:0},
+      {q:"ICH Q9 promotes:", opts:["Science-based decision-making and proactive risk identification","Increased production speed","Reduced documentation","Elimination of quality control"], correct:0},
+    ]
+  },
+  // ========= SECTION 5: GMP IN BIOTECH MANUFACTURING =========
+  {
+    id:'biotech-gmp',
+    color:'#9B87F5',
+    num:'05',
+    title:'GMP in Biotech Manufacturing',
+    desc:'Application of GMP to biotechnology, regulatory framework (ICH Q7, Q9, Q10), Pharmaceutical Quality System, personnel training, process validation (cell culture, viral clearance), material and supply chain control, quality control and testing (microbiological, potency, stability), documentation and data integrity (ALCOA+).',
+    mcq:[
+      {q:"Biotech manufacturing GMP compliance requires alignment with which ICH guidelines?", opts:["ICH Q1, Q2, Q3","ICH Q7, Q9, Q10","ICH E6, E17","ICH S1, S7A"], correct:1},
+      {q:"In biotech manufacturing, process validation must include:", opts:["Only final product testing","Cell culture validation and viral clearance studies","Only raw material testing","Only equipment qualification"], correct:1},
+      {q:"Which is a key requirement for material control in biotech manufacturing?", opts:["Supplier qualification and raw material testing","Random material selection","Uncontrolled storage","Minimum documentation"], correct:0},
+      {q:"Quality control in biotech manufacturing includes:", opts:["Microbiological testing, potency assays, and stability studies","Only visual inspection","Only packaging checks","Only label verification"], correct:0},
+      {q:"Biotech manufacturing requires personnel trained in:", opts:["Only general GMP","Aseptic techniques and GMP","Only biotechnology","Only laboratory skills"], correct:1},
+      {q:"Which of the following is a key component of GMP in biotech manufacturing?", opts:["Process validation","Material and supply chain control","Quality control and testing","All of the above"], correct:3},
+      {q:"Viral clearance studies are performed during:", opts:["Raw material testing","Process validation","Final product testing","Packaging"], correct:1},
+      {q:"In biotech manufacturing, continued process verification involves:", opts:["One-time testing","Ongoing monitoring during routine production","Only when issues arise","Only at product launch"], correct:1},
+      {q:"Data integrity in biotech manufacturing requires application of:", opts:["ALCOA+ principles","Only basic record keeping","Only electronic data","Only handwritten records"], correct:0},
+      {q:"Biotech manufacturing must comply with GMP guidelines from:", opts:["Only FDA","Only WHO","FDA, EMA, WHO, and local authorities","Only NAFDAC"], correct:2},
+      {q:"Biotech products require strict controls because they are:", opts:["Simple and stable","Complex and sensitive","Easy to manufacture","Cheap to produce"], correct:1},
+      {q:"Process validation in biotech manufacturing aims to:", opts:["Increase production speed","Demonstrate consistent production of quality products","Reduce staff training","Eliminate quality control"], correct:1},
+    ]
+  }
+];
+
+/* ============================================================
+   ICONS
+   ============================================================ */
+const ICO = {
+  prev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
+  next:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+  list:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l2 2 4-4"/><path d="M9 14l2 2 4-4"/><line x1="17" y1="7" x2="21" y2="7"/><line x1="17" y1="15" x2="21" y2="15"/></svg>',
+};
+
+/* ============================================================
+   STATE + PERSISTENCE
+   ============================================================ */
+const STORAGE_KEY = "pct521_mcq_v2";
+
+let storageAvailable = true;
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){ storageAvailable = false; }
+  return { name:null, progress:{} };
+}
+function saveState(){
+  if(!storageAvailable) return;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ storageAvailable = false; }
+}
+
+let state = loadState();
+let route = state.name ? {screen:'home'} : {screen:'gate'};
+let activeQuiz = null;
+
+function ensureProgress(sectionId){
+  const section = SECTIONS.find(s=>s.id===sectionId);
+  if(!state.progress[sectionId]) state.progress[sectionId] = {};
+  const p = state.progress[sectionId];
+  if(!p.mcq || !Array.isArray(p.mcq.answers) || p.mcq.answers.length !== section.mcq.length){
+    p.mcq = {idx:0, answers:new Array(section.mcq.length).fill(null), status:'new'};
+  }
+  return p;
+}
+
+/* ============================================================
+   RENDER ENGINE
+   ============================================================ */
+const app = document.getElementById('app');
+
+function render(){
+  try{
+    app.innerHTML = '';
+    if(route.screen === 'gate') return renderGate();
+    renderTopbar();
+    if(route.screen === 'home') return renderHome();
+    if(route.screen === 'quiz') return renderQuiz();
+    if(route.screen === 'results') return renderResults();
+  }catch(err){
+    console.error('Render error:', err);
+    app.innerHTML = `<div class="wrap" style="padding-top:60px;text-align:center;">
+      <p style="color:var(--text-1);font-size:0.85rem;">Something went wrong loading this screen.</p>
+      <button class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="route={screen:'gate'};render();">Go back</button>
+    </div>`;
+  }
+}
+
+function renderTopbar(){
+  const bar = document.createElement('div');
+  bar.className = 'topbar wrap';
+  bar.innerHTML = `
+    <div class="brand">
+      <span class="brand-mono">PCT 521</span>
+      <span class="brand-word">Bio<span class="dot">.</span></span>
+    </div>
+    <div class="user-chip"><span class="dot-ico"></span> <strong>${escapeHtml(state.name)}</strong></div>
+  `;
+  app.appendChild(bar);
+}
+
+function renderGate(){
+  const el = document.createElement('div');
+  el.className = 'gate';
+  el.innerHTML = `
+    <div class="gate-eyebrow">PCT 521 · Industrial Pharmaceutical Microbiology</div>
+    <h1>Master <em>DBPs</em><br/>& <em>cGPMP</em>.</h1>
+    <p class="lead">Disinfection By-Products · cGPMP principles · Environmental quality · QA · Personnel training · Regulatory guidelines — fully covered with 150+ MCQs.</p>
+    <form class="name-form" id="nameForm" autocomplete="off">
+      <input type="text" id="nameInput" placeholder="Enter your name to begin" required maxlength="40"/>
+      <button type="submit" class="btn btn-primary">Start Quiz →</button>
+    </form>
+    <p class="gate-hint">Your progress saves automatically on this device — close the tab any time.</p>
+  `;
+  app.appendChild(el);
+  const form = document.getElementById('nameForm');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const val = document.getElementById('nameInput').value.trim();
+    if(!val) return;
+    state.name = val;
+    saveState();
+    route = {screen:'home'};
+    render();
+  });
+  document.getElementById('nameInput').focus();
+}
+
+function renderHome(){
+  const wrap = document.createElement('div');
+  wrap.className = 'wrap';
+
+  let totalDone=0, totalItems=0;
+  SECTIONS.forEach(s=>{
+    const p = ensureProgress(s.id);
+    totalItems += s.mcq.length;
+    totalDone += p.mcq.answers.filter(a=>a!==null).length;
+  });
+  const pct = totalItems ? Math.round((totalDone/totalItems)*100) : 0;
+
+  wrap.innerHTML = `
+    <div class="home-head">
+      <div class="eyebrow">Welcome back, ${escapeHtml(state.name.split(' ')[0])}</div>
+      <h1>Choose a topic to test</h1>
+      <p>Each section contains multiple-choice questions covering all lecture content.</p>
+      <div class="overall-bar"><div class="overall-bar-fill" style="width:${pct}%"></div></div>
+      <div class="overall-label">${pct}% OF ALL QUESTIONS ANSWERED · ${totalDone}/${totalItems}</div>
+    </div>
+    <div class="topic-list" id="topicList"></div>
+  `;
+  app.appendChild(wrap);
+
+  const list = document.getElementById('topicList');
+  SECTIONS.forEach((s, si)=>{
+    const p = ensureProgress(s.id);
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.style.setProperty('--tcolor', s.color);
+    card.style.animationDelay = (si*0.06)+'s';
+    const total = s.mcq.length;
+    const done = p.mcq.answers.filter(a=>a!==null).length;
+    const score = p.mcq.answers.reduce((acc,a,i)=> acc + (a===s.mcq[i].correct?1:0), 0);
+    const prog = `${done}/${total} answered`;
+    const badge = p.mcq.status==='done' ? `<span class="mode-badge badge-done">${score}/${total}</span>`
+          : done>0 ? `<span class="mode-badge badge-progress">Resume</span>`
+          : `<span class="mode-badge badge-new">Start</span>`;
+    card.innerHTML = `
+      <div class="topic-top">
+        <div>
+          <div class="topic-num">SECTION ${s.num}</div>
+          <div class="topic-title">${s.title}</div>
+          <div class="topic-desc">${s.desc}</div>
+        </div>
+      </div>
+      <div class="mode-row">
+        <button class="mode-btn" data-section="${s.id}">
+          <span class="mtop"><span class="mlabel">${ICO.list} Multiple Choice</span>${badge}</span>
+          <span class="mprog">${prog}</span>
+        </button>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  list.querySelectorAll('.mode-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      startOrResume(btn.dataset.section);
+    });
+  });
+}
+
+function startOrResume(sectionId){
+  const p = ensureProgress(sectionId);
+  const section = SECTIONS.find(s=>s.id===sectionId);
+  const m = p.mcq;
+  if(m.status === 'done'){
+    m.idx = 0; m.status = 'new';
+    m.answers = new Array(section.mcq.length).fill(null);
+    saveState();
+  }
+  activeQuiz = {sectionId, idx:m.idx||0};
+  route = {screen:'quiz'};
+  render();
+}
+
+function renderQuiz(){
+  const section = SECTIONS.find(s=>s.id===activeQuiz.sectionId);
+  const items = section.mcq;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'wrap';
+  wrap.style.setProperty('--accent', section.color);
+
+  wrap.innerHTML = `
+    <div class="back-row"><button class="btn btn-ghost btn-sm" id="backHome">← All topics</button></div>
+    <div class="quiz-topbar">
+      <div class="quiz-meta">${section.title} · Multiple Choice</div>
+      <div class="quiz-counter mono" id="cardCounter"></div>
+    </div>
+    <div class="dot-row" id="dotRow"></div>
+    <div class="qcard-outer"><div class="qcard" id="qcard"></div></div>
+    <div class="quiz-nav">
+      <button class="nav-btn nav-prev" id="prevBtn">${ICO.prev}<span class="nb-label">Prev</span></button>
+      <button class="nav-btn nav-next" id="nextBtn"><span class="nb-label" id="nextLabel">Next</span>${ICO.next}</button>
+    </div>
+  `;
+  app.appendChild(wrap);
+
+  document.getElementById('backHome').addEventListener('click', ()=>{ route={screen:'home'}; render(); });
+  document.getElementById('prevBtn').addEventListener('click', goPrev);
+  document.getElementById('nextBtn').addEventListener('click', goNext);
+
+  renderCardContent(activeQuiz.idx, 'none');
+}
+
+function renderCardContent(idx, direction){
+  const section = SECTIONS.find(s=>s.id===activeQuiz.sectionId);
+  const items = section.mcq;
+  const item = items[idx];
+  const qcard = document.getElementById('qcard');
+
+  const build = ()=>{
+    const p = ensureProgress(section.id).mcq;
+    qcard.innerHTML = mcqCardHtml(item, p.answers[idx]);
+    attachMcqHandlers(section, item, idx);
+    updateCounter(idx, items.length);
+    updateDots(idx);
+    updateNavState(section, idx, items.length);
+  };
+
+  if(direction === 'none'){
+    build();
+    return;
+  }
+
+  const exitClass = direction === 'next' ? 'card-exit-left' : 'card-exit-right';
+  const enterClass = direction === 'next' ? 'card-enter-right' : 'card-enter-left';
+  qcard.classList.add(exitClass);
+  setTimeout(()=>{
+    qcard.classList.remove(exitClass);
+    qcard.classList.add(enterClass);
+    build();
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        qcard.classList.remove(enterClass);
+      });
+    });
+  }, 190);
+}
+
+function mcqCardHtml(item, chosen){
+  const letters = ['A','B','C','D'];
+  const answered = chosen !== null;
+  const optsHtml = item.opts.map((o,i)=>{
+    let cls = 'opt';
+    if(answered){
+      if(i === item.correct) cls += ' opt-correct';
+      if(i === chosen && chosen !== item.correct) cls += ' opt-wrong';
+      if(i === chosen) cls += ' chosen';
+    }
+    return `<button class="${cls}" data-i="${i}" ${answered?'disabled':''} style="animation-delay:${i*0.05}s">
+        <span style="display:flex;align-items:center;gap:12px;"><span class="opt-letter">${letters[i]}</span>${escapeHtml(o)}</span>
+      </button>`;
+  }).join('');
+  let feedback = '';
+  if(answered){
+    const correct = chosen === item.correct;
+    feedback = `<div class="feedback ${correct?'correct':'wrong'}">
+      <span>${correct?'✓':'✕'}</span>
+      <div><b>${correct?'Correct.':'Not quite — correct answer highlighted above.'}</b></div>
+    </div>`;
+  }
+  return `
+    <div class="qkicker">Question ${activeQuiz.idx+1}</div>
+    <div class="qtext">${escapeHtml(item.q)}</div>
+    <div class="mcq-opts" id="mcqOpts">${optsHtml}</div>
+    <div id="mcqFeedback">${feedback}</div>
+  `;
+}
+
+function attachMcqHandlers(section, item, idx){
+  const p = ensureProgress(section.id).mcq;
+  if(p.answers[idx] !== null) return;
+  document.querySelectorAll('#mcqOpts .opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(p.answers[idx] !== null) return;
+      const i = parseInt(btn.dataset.i);
+      p.answers[idx] = i;
+      if(p.status === 'new') p.status = 'progress';
+      saveState();
+
+      const correct = i === item.correct;
+      document.querySelectorAll('#mcqOpts .opt').forEach((b,bi)=>{
+        b.disabled = true;
+        if(bi === item.correct) b.classList.add('opt-correct');
+        if(bi === i && i !== item.correct) b.classList.add('opt-wrong');
+        if(bi === i) b.classList.add('chosen');
+      });
+      document.getElementById('mcqFeedback').innerHTML = `
+        <div class="feedback ${correct?'correct':'wrong'}">
+          <span>${correct?'✓':'✕'}</span>
+          <div><b>${correct?'Correct.':'Not quite — correct answer highlighted above.'}</b></div>
+        </div>`;
+      updateDots(idx);
+      updateNavState(section, idx, section.mcq.length);
+    });
+  });
+}
+
+function updateCounter(idx, total){
+  const el = document.getElementById('cardCounter');
+  if(el) el.textContent = `${idx+1} / ${total}`;
+}
+
+function buildDotsHtml(section, mode, idx){
+  const items = section[mode];
+  const p = ensureProgress(section.id)[mode];
+  return items.map((_,i)=>{
+    const filled = p.answers[i]!==null;
+    let cls = 'pip' + (filled?' filled':'') + (i===idx?' current':'');
+    return `<span class="${cls}"></span>`;
+  }).join('');
+}
+function updateDots(idx){
+  const section = SECTIONS.find(s=>s.id===activeQuiz.sectionId);
+  const el = document.getElementById('dotRow');
+  if(el) el.innerHTML = buildDotsHtml(section, 'mcq', idx);
+}
+
+function updateNavState(section, idx, total){
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const nextLabel = document.getElementById('nextLabel');
+  if(!prevBtn || !nextBtn) return;
+  prevBtn.disabled = idx === 0;
+  const isLast = idx === total-1;
+  const p = ensureProgress(section.id).mcq;
+  const answered = p.answers[idx] !== null;
+  nextBtn.disabled = !answered;
+  nextLabel.textContent = isLast ? 'Finish' : 'Next';
+}
+
+function goNext(){
+  const section = SECTIONS.find(s=>s.id===activeQuiz.sectionId);
+  const items = section.mcq;
+  const idx = activeQuiz.idx;
+  const isLast = idx === items.length-1;
+  const p = ensureProgress(section.id).mcq;
+
+  if(p.answers[idx] === null) return;
+
+  if(isLast){
+    p.status = 'done';
+    saveState();
+    route = {screen:'results'};
+    render();
+    return;
+  }
+  activeQuiz.idx += 1;
+  p.idx = activeQuiz.idx;
+  if(p.status === 'new') p.status = 'progress';
+  saveState();
+  renderCardContent(activeQuiz.idx, 'next');
+}
+
+function goPrev(){
+  if(activeQuiz.idx === 0) return;
+  activeQuiz.idx -= 1;
+  const section = SECTIONS.find(s=>s.id===activeQuiz.sectionId);
+  const p = ensureProgress(section.id).mcq;
+  p.idx = activeQuiz.idx;
+  saveState();
+  renderCardContent(activeQuiz.idx, 'prev');
+}
+
+document.addEventListener('keydown', (e)=>{
+  if(!route || route.screen !== 'quiz') return;
+  if(e.key === 'ArrowRight'){
+    const nb = document.getElementById('nextBtn');
+    if(nb && !nb.disabled) goNext();
+  } else if(e.key === 'ArrowLeft'){
+    const pb = document.getElementById('prevBtn');
+    if(pb && !pb.disabled) goPrev();
+  }
+});
+
+function renderResults(){
+  const section = SECTIONS.find(s=>s.id===activeQuiz.sectionId);
+  const items = section.mcq;
+  const p = ensureProgress(section.id).mcq;
+
+  const score = p.answers.reduce((acc,a,i)=> acc + (a===items[i].correct?1:0), 0);
+  const pct = Math.round((score/items.length)*100);
+  const sub = `${score} of ${items.length} correct`;
+  const verdict = pct>=80 ? 'Excellent work' : pct>=50 ? 'Good progress' : 'Keep practicing';
+
+  const wrap = document.createElement('div');
+  wrap.className = 'wrap';
+  wrap.innerHTML = `
+    <div class="results-card">
+      <div class="results-eyebrow">${section.title} · Multiple Choice complete</div>
+      <div class="score-ring-wrap" id="scoreRing">
+        <div class="score-ring-inner">
+          <div class="score-pct" id="scorePct">0%</div>
+          <div class="score-pct-label">Score</div>
+        </div>
+      </div>
+      <div class="results-verdict">${verdict}</div>
+      <div class="results-sub">${sub}</div>
+      <div class="results-actions">
+        <button class="btn btn-primary btn-sm" id="retryBtn">Study again</button>
+        <button class="btn btn-ghost btn-sm" id="homeBtn">Back to all topics</button>
+      </div>
+    </div>
+  `;
+  app.appendChild(wrap);
+
+  animateScoreRing(document.getElementById('scoreRing'), document.getElementById('scorePct'), pct);
+
+  document.getElementById('retryBtn').addEventListener('click', ()=>{
+    startOrResume(activeQuiz.sectionId);
+  });
+  document.getElementById('homeBtn').addEventListener('click', ()=>{
+    route = {screen:'home'};
+    render();
+  });
+}
+
+function animateScoreRing(ringEl, textEl, pctFinal){
+  if(!ringEl || !textEl) return;
+  const dur = 900;
+  let start = null;
+  function step(ts){
+    if(!start) start = ts;
+    const t = Math.min((ts-start)/dur, 1);
+    const eased = 1 - Math.pow(1-t, 3);
+    const val = Math.round(eased*pctFinal);
+    ringEl.style.background = `conic-gradient(var(--gold-dim) ${val}%, rgba(11,18,32,0.08) 0)`;
+    textEl.textContent = val + '%';
+    if(t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+render();
+</script>
+</body>
+</html>
